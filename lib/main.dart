@@ -63,7 +63,17 @@ class _HomeScreenState extends State<HomeScreen>{
   }
 
   Future<void> editTask(int index) async {
-    //TODO: edit the tasks
+    final newTitle = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditScreen(currentTitle: tasks[index].title),
+      ),
+    );
+    if (newTitle != null) {
+      setState(() {
+        tasks[index].title = newTitle;
+      });
+    }
   }
 
   @override
@@ -109,15 +119,74 @@ class _HomeScreenState extends State<HomeScreen>{
                       decoration: task.isDone ? TextDecoration.lineThrough : null,
                     ),
                   ),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete),
-                    onPressed: () => deleteTask(index),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.edit),
+                        onPressed: () => editTask(index),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete),
+                        onPressed: () => deleteTask(index),
+                      ),
+                    ],
                   ),
                 );
               },
             ),
           ),
         ],
+      ),
+    );
+  }
+
+}
+class EditScreen extends StatefulWidget {
+  final String currentTitle;
+  const EditScreen({super.key, required this.currentTitle});
+
+  @override
+  State<EditScreen> createState() => _EditScreenState();
+}
+
+class _EditScreenState extends State<EditScreen> {
+  late TextEditingController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController(text: widget.currentTitle);
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Edit Task')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: controller,
+              decoration: const InputDecoration(labelText: 'Task title'),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                if (controller.text.isEmpty) return;
+                Navigator.pop(context, controller.text);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
       ),
     );
   }
