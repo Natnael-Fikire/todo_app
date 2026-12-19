@@ -78,8 +78,20 @@ class _HomeScreenState extends State<HomeScreen>{
               itemBuilder: (context, index) {
                 final task = tasks[index];
                 return ListTile(
-                  title: Text(task.title),
-                  // TODO: Checkbox
+                  leading: Checkbox(
+                    value: task.isDone,
+                    onChanged: (value) {
+                      setState(() {
+                        task.isDone = value!;
+                      });
+                    },
+                  ),
+                  title: Text(
+                    task.title,
+                    style: TextStyle(
+                      decoration: task.isDone ? TextDecoration.lineThrough : null,
+                    ),
+                  ),
                 );
               },
             ),
