@@ -42,7 +42,24 @@ class _HomeScreenState extends State<HomeScreen>{
     controller.clear();
   }
   void deleteTask(int index) {
-    // TODO: a deleting function
+    final removed = tasks[index];
+    setState(() {
+      tasks.removeAt(index);
+    });
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Deleted "${removed.title}"'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            setState(() {
+              tasks.insert(index, removed);
+            });
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> editTask(int index) async {
@@ -91,6 +108,10 @@ class _HomeScreenState extends State<HomeScreen>{
                     style: TextStyle(
                       decoration: task.isDone ? TextDecoration.lineThrough : null,
                     ),
+                  ),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete),
+                    onPressed: () => deleteTask(index),
                   ),
                 );
               },
