@@ -9,22 +9,52 @@ class Task{
   Task(this.title,{this.isDone=false});
 }
 
-class MyApp extends StatelessWidget{
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context){
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  ThemeMode themeMode = ThemeMode.light;
+
+  void toggleTheme() {
+    setState(() {
+      themeMode =
+      themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Todo',
-      // TODO: theme
-      // TODO: routing
-      home: const HomeScreen(),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.teal,
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: themeMode,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => HomeScreen(onToggleTheme: toggleTheme),
+        '/edit': (context) {
+          final title = ModalRoute.of(context)!.settings.arguments as String;
+          return EditScreen(currentTitle: title);
+        },
+      },
     );
   }
 }
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final VoidCallback onToggleTheme;
+  const HomeScreen({super.key, required this.onToggleTheme});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -63,12 +93,12 @@ class _HomeScreenState extends State<HomeScreen>{
   }
 
   Future<void> editTask(int index) async {
-    final newTitle = await Navigator.push<String>(
+    final newTitle = await Navigator.pushNamed<String>(
       context,
-      MaterialPageRoute(
-        builder: (context) => EditScreen(currentTitle: tasks[index].title),
-      ),
+      '/edit',
+      arguments: tasks[index].title,
     );
+    if (!mounted) return;
     if (newTitle != null) {
       setState(() {
         tasks[index].title = newTitle;
@@ -79,7 +109,15 @@ class _HomeScreenState extends State<HomeScreen>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Todos')),
+      appBar: AppBar(
+        title: const Text('My Todos'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.brightness_6),
+            onPressed: widget.onToggleTheme,
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -113,10 +151,14 @@ class _HomeScreenState extends State<HomeScreen>{
                       });
                     },
                   ),
-                  title: Text(
-                    task.title,
-                    style: TextStyle(
-                      decoration: task.isDone ? TextDecoration.lineThrough : null,
+                  title: AnimatedOpacity(
+                    opacity: task.isDone ? 0.4 : 1.0,
+                    duration: const Duration(milliseconds: 300),
+                    child: Text(
+                      task.title,
+                      style: TextStyle(
+                        decoration: task.isDone ? TextDecoration.lineThrough : null,
+                      ),
                     ),
                   ),
                   trailing: Row(
