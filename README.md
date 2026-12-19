@@ -1,17 +1,40 @@
-# todo_app
+# Todo App (Flutter)
 
-A new Flutter project.
+A simple, feature-rich Todo application built with Flutter.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Task Management**: Add, edit, check off, and delete tasks.
+- **Theme Support**: Seamless toggle between Light Mode and Dark Mode.
+- **Animations**: Smooth visual feedback using `AnimatedOpacity` on completed tasks and an animated `SnackBar` with Undo action.
+- **Multi-Screen Navigation**: Named routing (`/` and `/edit`) for editing tasks.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Theme & Animations
+
+- **Theme**: Configured using `ThemeData` with a teal seed color for both Light and Dark modes. Toggled via the top App Bar icon.
+- **Animations**:
+  - `AnimatedOpacity` creates a smooth fade effect (300ms) when checking off a task.
+  - Animated `SnackBar` provides interactive **Undo** functionality upon deleting a task.
+
+---
+
+## AI Assistance & Contributions
+
+This project leveraged AI assistance (Android Studio AI Assistant) for:
+
+1. **Debugging & Architecture Fixes**: `StatefulWidget` hierarchy issues, fixing layout errors, and removing duplicate widget parameter declarations.
+2. **UI & Animation Integration**: Implementing `AnimatedOpacity` task completion feedback, setting up `ThemeMode` state switching.
+3. **Documentation & Assignment Preparation**: Structuring a concise `README.md` and submission checklist for class presentation.
+
+---
+
+## How to Run
+
+```bash
+flutter pub get
+flutter run
+```
