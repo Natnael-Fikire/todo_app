@@ -16,6 +16,8 @@ class MyApp extends StatelessWidget{
   Widget build(BuildContext context){
     return MaterialApp(
       title: 'Todo',
+      // TODO: theme
+      // TODO: routing
       home: const HomeScreen(),
     );
   }
@@ -33,7 +35,11 @@ class _HomeScreenState extends State<HomeScreen>{
   final TextEditingController controller = TextEditingController();
 
   void addTask(){
-    // TODO: adding function
+    if(controller.text.isEmpty) return;
+    setState(() {
+      tasks.add(Task(controller.text));
+    });
+    controller.clear();
   }
   void deleteTask(int index) {
     // TODO: a deleting function
