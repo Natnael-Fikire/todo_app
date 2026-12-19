@@ -55,7 +55,23 @@ class _HomeScreenState extends State<HomeScreen>{
       appBar: AppBar(title: const Text('My Todos')),
       body: Column(
         children: [
-          // TODO: Row with a TextField
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    decoration: const InputDecoration(hintText: 'New task'),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.add),
+                  onPressed: addTask,
+                ),
+              ],
+            ),
+          ),
           Expanded(
             child: ListView.builder(
               itemCount: tasks.length,
